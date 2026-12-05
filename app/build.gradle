@@ -1,0 +1,39 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'bd.amoltracker.widget'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'bd.amoltracker.widget'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    // সাইনিং: GitHub Secrets থেকে (KEYSTORE_BASE64, KEYSTORE_PASSWORD) — না থাকলে ডিবাগ কী
+    def ks = file(System.getenv('KEYSTORE_FILE') ?: 'release.keystore')
+    signingConfigs {
+        release {
+            if (ks.exists()) {
+                storeFile ks
+                storePassword System.getenv('KEYSTORE_PASSWORD') ?: ''
+                keyAlias System.getenv('KEY_ALIAS') ?: 'amol'
+                keyPassword System.getenv('KEYSTORE_PASSWORD') ?: ''
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ks.exists() ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

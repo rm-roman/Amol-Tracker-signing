@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">#0F7A4A</item>
+        <item name="android:colorPrimaryDark">#0B4A2E</item>
+        <item name="android:colorAccent">#0F7A4A</item>
+        <item name="android:windowBackground">#F3F7F4</item>
+    </style>
+    <style name="Invisible" parent="@android:style/Theme.Translucent.NoTitleBar" />
+</resources>
