@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- নোটিফিকেশনের ছোট সাদা আইকন: চাঁদ ও তারা -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M12.5,2.2A9.8,9.8 0,1 0,21.6 15.6A7.8,7.8 0,1 1,12.5 2.2Z" />
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M17.5,5L18.4,7.4L21,7.5L19,9.1L19.7,11.6L17.5,10.2L15.3,11.6L16,9.1L14,7.5L16.6,7.4Z" />
+</vector>

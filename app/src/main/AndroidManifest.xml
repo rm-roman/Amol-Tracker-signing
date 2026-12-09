@@ -2,7 +2,15 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- ঠিক সময়ে অ্যালার্ম: Android ১২-এ SCHEDULE_EXACT_ALARM, ১৩+ এ USE_EXACT_ALARM (অ্যালার্ম অ্যাপের জন্য) -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <queries>
@@ -49,6 +57,16 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_small_info" />
         </receiver>
+
+        <!-- লক-স্ক্রিনের উপর ফজরের অ্যালার্ম -->
+        <activity android:name=".FajrAlarmActivity" android:exported="false" android:theme="@style/AlarmTheme"
+            android:launchMode="singleTask" android:taskAffinity="bd.amoltracker.widget.alarm" android:excludeFromRecents="true"
+            android:showWhenLocked="true" android:turnScreenOn="true" android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+
+        <service android:name=".AlarmService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
+
+        <receiver android:name=".AlertReceiver" android:exported="false" />
 
         <receiver android:name=".TickReceiver" android:exported="false">
             <intent-filter>

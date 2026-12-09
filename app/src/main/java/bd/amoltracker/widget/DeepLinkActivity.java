@@ -7,7 +7,7 @@ import android.widget.Toast;
 
 /**
  * ওয়েব অ্যাপের "আমার নামাজের সেটিং উইজেটে পাঠান" বোতাম থেকে আসে:
- * amoltracker://widget?place=dhaka&lat=..&lng=..&tz=..&method=Karachi&madhab=hanafi&adj=0,0,0,0,0,0&hadj=0&lang=bn&name=..
+ * amoltracker://widget?place=dhaka&lat=..&lng=..&tz=..&method=Karachi&madhab=hanafi&adj=0,0,0,0,0,0&hadj=0&lang=bn&name=..&rem=21:00|*|নাম
  */
 public class DeepLinkActivity extends Activity {
     @Override protected void onCreate(Bundle b) {
@@ -34,7 +34,11 @@ public class DeepLinkActivity extends Activity {
                 String h = u.getQueryParameter("hadj"); if (h != null) c.hijriAdj = Math.max(-2, Math.min(2, Integer.parseInt(h)));
                 c.lang = "en".equals(u.getQueryParameter("lang")) ? "en" : "bn";
                 c.save(this);
+                // নিজস্ব আমলের রিমাইন্ডার: "HH:MM|দিন|নাম;..."
+                String rem = u.getQueryParameter("rem");
+                if (rem != null) { rem = rem.replace('+', ' '); Alerts.setReminders(this, rem.length() > 2000 ? rem.substring(0, 2000) : rem); }
                 WidgetUpdater.updateAll(this);
+                Alerts.scheduleAll(this);
                 Toast.makeText(this, "bn".equals(c.lang) ? "উইজেটে আপনার সেটিং চলে গেছে ✓" : "Settings sent to the widget ✓", Toast.LENGTH_LONG).show();
             } catch (Exception e) {
                 Toast.makeText(this, "সেটিং পড়া গেল না", Toast.LENGTH_LONG).show();

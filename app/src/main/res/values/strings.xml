@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">আমল ট্র্যাকার উইজেট</string>
+    <string name="app_name">আমল ট্র্যাকার</string>
     <string name="w_large">আমল ট্র্যাকার — বড়</string>
     <string name="w_small">আমল ট্র্যাকার — ছোট</string>
     <string name="w_large_desc">পরের নামাজ, কাউন্টডাউন, পাঁচ ওয়াক্ত, হিজরি তারিখ, জুমা ও রমজান</string>

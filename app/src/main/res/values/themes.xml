@@ -6,5 +6,9 @@
         <item name="android:colorAccent">#0F7A4A</item>
         <item name="android:windowBackground">#F3F7F4</item>
     </style>
+    <style name="AlarmTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorAccent">#F3D98A</item>
+        <item name="android:windowBackground">#06281A</item>
+    </style>
     <style name="Invisible" parent="@android:style/Theme.Translucent.NoTitleBar" />
 </resources>

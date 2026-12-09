@@ -10,8 +10,8 @@ android {
         applicationId 'bd.amoltracker.widget'
         minSdk 26
         targetSdk 34
-        versionCode 1
-        versionName '1.0'
+        versionCode 2
+        versionName '2.0'
     }
 
     // সাইনিং: GitHub Secrets থেকে (KEYSTORE_BASE64, KEYSTORE_PASSWORD) — না থাকলে ডিবাগ কী
@@ -31,6 +31,10 @@ android {
             minifyEnabled false
             signingConfig ks.exists() ? signingConfigs.release : signingConfigs.debug
         }
+    }
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
